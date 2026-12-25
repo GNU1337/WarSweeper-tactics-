@@ -1,0 +1,6 @@
+{
+  "name": "Warsweeper Tactics",
+  "description": "A cross-platform Minesweeper deduction and real-time orc base-building strategy game with weather, relic drafts, camp upgrades, Deepforge dungeons, and the 8-minute Bone Dragon boss.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

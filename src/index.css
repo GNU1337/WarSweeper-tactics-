@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel-display: "Press Start 2P", "Silkscreen", ui-monospace, monospace;
+  --font-pixel: "Silkscreen", "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono-num: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-os-blue: #0047ab;
+  --color-os-grey: #c0c0c0;
+  --color-os-dark: #808080;
+  --color-os-deep: #404040;
+  --color-meta-bg: #191829;
+  --color-meta-panel: #23213a;
+  --color-meta-teal: #184140;
+  --color-meta-gold: #f5b841;
+  --color-meta-orange: #ff9f1c;
+  --color-meta-green: #4caf50;
+  --color-rare: #2a8ce8;
+  --color-common: #c8a27c;
+  --color-epic: #9b4dca;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #191829;
+    color: #f4f4f8;
+    font-family: var(--font-mono-num);
+    -webkit-font-smoothing: none;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+.font-pixel-display {
+  font-family: var(--font-pixel-display);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Classic Win95 bevel utilities */
+.win-outset {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #6b6b6b;
+  border-bottom: 2px solid #6b6b6b;
+  color: #141414;
+}
+
+.win-outset-sm {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #707070;
+  border-bottom: 2px solid #707070;
+  color: #141414;
+}
+
+.win-outset-btn {
+  background-color: #c8c8c8;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #595959;
+  border-bottom: 2px solid #595959;
+  color: #111111;
+}
+
+.win-outset-btn:active:not(:disabled) {
+  border-top: 2px solid #595959;
+  border-left: 2px solid #595959;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: translate(1px, 1px);
+}
+
+.win-inset {
+  background-color: #b4b4b4;
+  border-top: 2px solid #6b6b6b;
+  border-left: 2px solid #6b6b6b;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  color: #141414;
+}
+
+.win-led-box {
+  background-color: #090909;
+  border-top: 2px solid #555555;
+  border-left: 2px solid #555555;
+  border-right: 2px solid #e5e5e5;
+  border-bottom: 2px solid #e5e5e5;
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+/* Dark diamond wallpaper from meta screens */
+.meta-diamond-bg {
+  background-color: #191829;
+  background-image:
+    linear-gradient(45deg, rgba(66, 62, 102, 0.22) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(66, 62, 102, 0.22) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(66, 62, 102, 0.22) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(66, 62, 102, 0.22) 75%);
+  background-size: 28px 28px;
+  background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+}
+
+/* Pixelated beveled buttons for meta hub */
+.pixel-btn-green {
+  background: linear-gradient(180deg, #62d159 0%, #3ca638 100%);
+  border: 2px solid #133812;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.pixel-btn-green:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.pixel-btn-orange {
+  background: linear-gradient(180deg, #ffba42 0%, #ea8a12 100%);
+  border: 2px solid #4d2904;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+  color: #1f1102;
+}
+
+.pixel-btn-orange:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.pixel-btn-blue {
+  background: linear-gradient(180deg, #3fb4ff 0%, #1c78cf 100%);
+  border: 2px solid #0b2d4d;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.pixel-btn-red {
+  background: linear-gradient(180deg, #ef5c5c 0%, #bd2d2d 100%);
+  border: 2px solid #420b0b;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+}
+
+.pixel-btn-slate {
+  background: linear-gradient(180deg, #4b5675 0%, #313950 100%);
+  border: 2px solid #121624;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  color: #eef1f7;
+}
+
+/* Safe area helpers */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Canvas anti-gesture protection */
+.battle-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Subtle custom scrollbars for meta lists */
+.pixel-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.pixel-scroll::-webkit-scrollbar-track {
+  background: #141322;
+}
+
+.pixel-scroll::-webkit-scrollbar-thumb {
+  background: #3e3a60;
+  border: 1px solid #141322;
+}
+
+/* LED gain flash */
+@keyframes ledFlash {
+  0% {
+    color: #ffd60a;
+    text-shadow: 0 0 8px rgba(255, 214, 10, 0.8);
+  }
+  100% {
+    color: #ff2222;
+    text-shadow: 0 0 4px rgba(255, 34, 34, 0.45);
+  }
+}
+
+.led-red {
+  color: #ff2222;
+  text-shadow: 0 0 5px rgba(255, 34, 34, 0.45);
+}
+
+.led-flash {
+  animation: ledFlash 0.55s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led-flash {
+    animation: none;
+  }
+}
